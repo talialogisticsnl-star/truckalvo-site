@@ -1,0 +1,15 @@
+# Documentation only
+*.aab
+*.aab.part*
+*.apk
+*.apks
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+.env
+.env.*
+keystore.properties
+signing.properties
