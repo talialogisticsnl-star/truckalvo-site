@@ -26,3 +26,24 @@ main:has(section:target) section:not(:target),main:not(:has(section:target)) sec
 section[dir=rtl]{text-align:right}
 
 html:has(main>section[dir=rtl]:target){--talia-canvas:radial-gradient(ellipse at 14% 20%,var(--talia-lilac) 0%,transparent 62%),linear-gradient(218deg,var(--talia-surface),var(--talia-mint))}
+
+/* Quiet Talia documentation layout */
+:root{--doc-paper:#fff;--doc-ink:#30243c;--doc-secondary:#62596c;--doc-line:#e6dfe9;--doc-accent:#603774;--doc-active:#f1e9f5;--doc-pad:clamp(1rem,4vw,2rem);--doc-width:52rem;--doc-bg:radial-gradient(ellipse at 86% 12%,#f5eef7 0%,transparent 54%),linear-gradient(145deg,#fcfafc,#f4f8f6);color-scheme:light}
+[dir=rtl],html:has(main>section[dir=rtl]:target){--doc-bg:radial-gradient(ellipse at 14% 12%,#f5eef7 0%,transparent 54%),linear-gradient(215deg,#fcfafc,#f4f8f6)}
+html{min-height:100%;background:#faf8fb}
+body{margin:0;min-height:100vh;background:var(--doc-bg);color:var(--doc-ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+h1,h2,h3{color:inherit;line-height:1.26;overflow-wrap:anywhere}
+h1{font-size:clamp(1.7rem,4.7vw,2.65rem);text-wrap:balance}
+nav a,.cards a{display:flex;align-items:center;min-height:44px;background:var(--doc-paper);border:1px solid var(--doc-line);border-radius:.7rem;padding:.45rem .75rem;color:var(--doc-accent);font-weight:620;text-decoration:none;overflow-wrap:anywhere}
+nav a:hover,.cards a:hover{background:#f8f3fa;border-color:#cdbbd6}
+nav a[aria-current]{background:var(--doc-active)}
+nav a:focus-visible,a:focus-visible{outline:2px solid #8845a5;outline-offset:3px}
+footer{color:var(--doc-secondary);font-size:.92rem}
+header,main,footer{width:min(100%,var(--doc-width));padding-inline:var(--doc-pad)}
+header{padding-block:1.35rem .35rem}
+main{padding-block:.8rem 2rem}
+.hero,main>section{border:1px solid var(--doc-line);border-radius:1rem;box-shadow:none;padding:var(--doc-pad)}
+.cards,header nav[aria-label="Documents"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.cards a{min-height:48px}
+header nav[aria-label="Languages"] a{padding:.35rem .65rem}
+@media(max-width:34rem){.cards,header nav[aria-label="Documents"]{grid-template-columns:1fr}}
