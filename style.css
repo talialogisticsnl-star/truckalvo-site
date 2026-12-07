@@ -1,0 +1,28 @@
+/* Talia Logistics: shared page background */
+:root{--talia-surface:#fcf8fc;--talia-lilac:#f0e2f4;--talia-mint:#eef6f1;--talia-line:#e4dbe8;--talia-canvas:radial-gradient(ellipse at 86% 20%,var(--talia-lilac) 0%,transparent 62%),linear-gradient(142deg,var(--talia-surface),var(--talia-mint))}
+[dir="rtl"]{--talia-canvas:radial-gradient(ellipse at 14% 20%,var(--talia-lilac) 0%,transparent 62%),linear-gradient(218deg,var(--talia-surface),var(--talia-mint))}
+*{box-sizing:border-box}
+html{color-scheme:light;min-height:100%;background:#fcf8fc}
+body{min-width:0;min-height:100vh;margin:0;color:#30243c;background:var(--talia-canvas);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+header,main,footer{width:min(100%,52rem);margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
+header{padding-block:clamp(1.3rem,4vw,2rem) .5rem}
+main{padding-block:1rem 2rem}footer{padding-block:0 2rem;color:#5e5166;font-size:.95rem}
+.brand,header>strong{display:inline-flex;align-items:center;gap:.65rem;color:#593765;font-size:.94rem;font-weight:800}
+.brand::before,header>strong::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:#9e65ac;flex:none}
+a{color:#56336c;text-underline-offset:.2em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #9447aa;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .7rem;border:1px solid var(--talia-line);border-radius:.7rem;background:#fff;text-decoration:none;font-weight:700}
+nav a:hover,.cards a:hover{background:#f6edf9;border-color:#9c67aa}
+h1,h2,h3{line-height:1.24;overflow-wrap:anywhere;margin-block:0 .6em}
+h1{font-size:clamp(1.7rem,5vw,3rem);text-wrap:balance}
+p{margin-block:.45em .9em;overflow-wrap:anywhere}
+.hero,main>section{padding:clamp(1rem,4vw,2rem);background:#fff;border:1px solid var(--talia-line);border-radius:1.15rem;box-shadow:0 12px 30px #4e345013}
+.hero p{color:#5e5166}
+.cards{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.cards a{display:flex;align-items:center;min-height:52px;padding:.65rem .85rem;border:1px solid var(--talia-line);border-radius:.75rem;background:#fffcff;font-weight:720;text-decoration:none}
+@media(max-width:34rem){.cards{grid-template-columns:1fr}}
+main:has(section:target) section:not(:target),main:not(:has(section:target)) section:not(#en){display:none}
+section[dir=rtl]{text-align:right}
+
+html:has(main>section[dir=rtl]:target){--talia-canvas:radial-gradient(ellipse at 14% 20%,var(--talia-lilac) 0%,transparent 62%),linear-gradient(218deg,var(--talia-surface),var(--talia-mint))}
